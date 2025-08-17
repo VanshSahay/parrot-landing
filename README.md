@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Parrot For Instagram
 
-## Getting Started
+A minimal landing page for Parrot For Instagram - cross-post your content from Instagram to Zora and start earning right now!
 
-First, run the development server:
+## Features
+
+- 🦜 Clean, minimal non-scrollable landing page design
+- 🔐 Privy authentication integration with Farcaster login
+- 📊 PostgreSQL database integration to store user FIDs
+- 🎨 Helvetica font styling with beautiful gradient background
+- ⚡ Built with Next.js 15 and TypeScript
+
+## Setup Instructions
+
+### 1. Install Dependencies
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a `.env.local` file in the root directory with the following variables:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Privy Configuration
+NEXT_PUBLIC_PRIVY_APP_ID=your_privy_app_id_here
 
-## Learn More
+# Database Configuration
+DATABASE_URL=postgresql://username:password@localhost:5432/parrot_db
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Set up Privy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Sign up at [privy.io](https://privy.io)
+2. Create a new app
+3. Configure Farcaster as a login method
+4. Copy your App ID to the `NEXT_PUBLIC_PRIVY_APP_ID` environment variable
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Set up PostgreSQL Database
 
-## Deploy on Vercel
+1. Install and run PostgreSQL locally or use a cloud provider
+2. Create a database called `parrot_db`
+3. Update the `DATABASE_URL` with your database credentials
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The database table will be created automatically when the first user signs up.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 5. Run Development Server
+
+```bash
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to see the landing page.
+
+## API Endpoints
+
+### POST /api/users
+
+Stores user FID and wallet address in the database.
+
+**Request Body:**
+```json
+{
+  "fid": "string",
+  "walletAddress": "string" // optional
+}
+```
+
+## Tech Stack
+
+- **Framework:** Next.js 15 with App Router
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS with Helvetica font
+- **Authentication:** Privy with Farcaster integration
+- **Database:** PostgreSQL with pg client
+- **Deployment:** Ready for Vercel deployment
+
+## Database Schema
+
+The `users` table is automatically created with the following structure:
+
+```sql
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  fid VARCHAR(255) UNIQUE NOT NULL,
+  wallet_address VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
